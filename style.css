@@ -1,0 +1,62 @@
+:root {
+    --text: #222;
+    --primary-overlay: rgba(255, 255, 255, 0.2);
+    --secondary-bg: #a8d5a2;
+    --third-bg: #a9c8f5;
+    --button-bg: #fff;
+}
+
+body.dark {
+    --text: #eee;
+    --primary-overlay: rgba(0, 0, 0, 0.6);
+    --secondary-bg: #16351c;
+    --third-bg: #13234a;
+    --button-bg: #222;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    color: var(--text);
+}
+
+section {
+    height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.primary {
+    font-size: clamp(32px, 10vw, 150px);
+    background:
+        linear-gradient(var(--primary-overlay), var(--primary-overlay)),
+        url(img/mountain.jpg) center/cover;
+}
+
+.secondary {
+    background: var(--secondary-bg);
+}
+
+.third {
+    background: var(--third-bg);
+}
+
+#theme-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1000;
+    padding: 0.5rem 1rem;
+    background: var(--button-bg);
+    color: var(--text);
+    border: 1px solid var(--text);
+    border-radius: 6px;
+    cursor: pointer;
+}
